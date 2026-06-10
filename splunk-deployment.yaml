@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: splunk
+  namespace: logging
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: splunk
+  template:
+    metadata:
+      labels:
+        app: splunk
+    spec:
+      containers:
+      - name: splunk
+        image: splunk/splunk:9.4.12
+
+        env:
+        - name: SPLUNK_GENERAL_TERMS
+          value: "--accept-sgt-current-at-splunk-com"
+
+        - name: SPLUNK_START_ARGS
+          value: "--accept-license"
+
+        - name: SPLUNK_PASSWORD
+          value: "Admin123!"
+
+        ports:
+        - containerPort: 8000
+        - containerPort: 8088
