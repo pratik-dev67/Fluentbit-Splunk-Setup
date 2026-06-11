@@ -30,4 +30,4 @@ data:
         Port          8088
         TLS           On
         TLS.Verify    Off
-        Splunk_Token  90d38f1e-f5d0-4544-bfd2-760311c4bf15
+        Splunk_Token  #add splunk token here
